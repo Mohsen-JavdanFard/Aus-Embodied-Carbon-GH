@@ -1,0 +1,35 @@
+# AusCarbonCalc - Core Logic
+# Developed by Faezeh Akbari Nikjeh & Mohsen JavdanFard
+
+carbon_limit = 4000 # حد مجاز کربن به کیلوگرم
+
+# دیتابیس داخلی برای نسخه پلاگین گرس‌هاپر
+materials_db = {
+    "concrete_standard": {"name": "Standard Ready-mix Concrete", "carbon_factor": 320},
+    "timber_structural": {"name": "Structural Timber", "carbon_factor": -420},
+    "clay_brick": {"name": "Standard Clay Brick", "carbon_factor": 260}
+}
+
+try:
+    if Material_ID in materials_db:
+        factor = materials_db[Material_ID]["carbon_factor"]
+        material_name = materials_db[Material_ID]["name"]
+        
+        total_carbon = factor * Volume
+        
+        # خروجی متنی
+        a = f"Material: {material_name}\nVolume: {round(Volume, 2)} m3\nTotal Carbon: {round(total_carbon, 2)} kg CO2-e"
+        
+        # منطق بصری‌سازی رنگ
+        if total_carbon > carbon_limit:
+            R, G, B = 255, 50, 50   # قرمز (رد شدن استاندارد)
+        else:
+            R, G, B = 50, 255, 50   # سبز (پاس شدن استاندارد)
+            
+    else:
+        a = f"Error: '{Material_ID}' not found in database!"
+        R, G, B = 100, 100, 100
+
+except Exception as e:
+    a = f"System Error: {e}"
+    R, G, B = 100, 100, 100
